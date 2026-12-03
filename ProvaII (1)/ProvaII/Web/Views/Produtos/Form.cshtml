@@ -1,0 +1,16 @@
+@model Produto
+@{
+    Layout = "_Layout";
+    var novo = Model.Id == 0;
+    ViewData["Title"] = novo ? "Novo produto" : "Editar produto";
+}
+<h2>@ViewData["Title"]</h2>
+<form asp-action="@(novo ? "Create" : "Edit")" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="IdUsuarioCadastro" />
+    <div><label asp-for="Nome">Nome</label> <input asp-for="Nome" /></div>
+    <div><label asp-for="Preco">Preço</label> <input asp-for="Preco" type="text" /></div>
+    <div><label asp-for="Status">Ativo</label> <input asp-for="Status" /></div>
+    <button type="submit">Salvar</button>
+    <a asp-action="Index">Cancelar</a>
+</form>

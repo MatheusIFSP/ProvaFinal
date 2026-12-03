@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Produtos</title>
+</head>
+<body>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <p>Usuário: @User.Identity.Name</p>
+    <form asp-controller="Account" asp-action="Logout" method="post">
+        <button type="submit">Sair</button>
+    </form>
+    <hr />
+}
+@RenderBody()
+</body>
+</html>

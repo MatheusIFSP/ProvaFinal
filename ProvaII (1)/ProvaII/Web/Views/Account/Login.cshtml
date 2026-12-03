@@ -1,0 +1,12 @@
+@model LoginRequest
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Login";
+}
+<h2>Login</h2>
+<form asp-action="Login" method="post">
+    <div><label asp-for="Nome">Nome</label> <input asp-for="Nome" /></div>
+    <div><label asp-for="Senha">Senha</label> <input asp-for="Senha" type="password" /></div>
+    <div>@ViewData["Erro"]</div>
+    <button type="submit">Entrar</button>
+</form>
